@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple E-commerce Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">www.codealpha.tech</p>
+      <h1>Simple E-commerce Store</h1>
+      <p class="subtitle">Browse products, sign in, manage your cart, and place orders.</p>
+    </div>
+    <div class="user-panel">
+      <span id="userGreeting">Guest</span>
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero-card">
+      <div>
+        <h2>Featured products</h2>
+        <p>Products are stored in SQLite and loaded from the Express API.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="#catalog" class="primary-link">Shop now</a>
+        <a href="#account" class="secondary-link">Account</a>
+      </div>
+    </section>
+
+    <section id="account" class="panel split">
+      <form id="registerForm" class="auth-card">
+        <h3>Create account</h3>
+        <input name="name" placeholder="Full name" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="password" type="password" placeholder="Password" required />
+        <button type="submit">Register</button>
+      </form>
+
+      <form id="loginForm" class="auth-card">
+        <h3>Login</h3>
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="password" type="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+    </section>
+
+    <section id="catalog" class="panel">
+      <div class="section-head">
+        <h2>Product listings</h2>
+        <p>Click any product to open its details page.</p>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section class="panel cart-layout">
+      <div>
+        <div class="section-head">
+          <h2>Shopping cart</h2>
+          <p>Update quantities or remove items before checkout.</p>
+        </div>
+        <div id="cartList" class="cart-list"></div>
+        <div class="cart-footer">
+          <strong id="cartTotal">Total: $0.00</strong>
+          <button id="checkoutBtn">Place order</button>
+        </div>
+      </div>
+      <div>
+        <div class="section-head">
+          <h2>Order history</h2>
+          <p>Shows orders stored in the database for the signed-in user.</p>
+        </div>
+        <div id="orderList" class="order-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="productCardTemplate">
+    <article class="product-card">
+      <img alt="" />
+      <div class="product-body">
+        <h3></h3>
+        <p class="price"></p>
+        <p class="description"></p>
+        <div class="actions">
+          <a class="details-link">Details</a>
+          <button class="add-btn">Add to cart</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
